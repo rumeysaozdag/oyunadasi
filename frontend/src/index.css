@@ -1,0 +1,28 @@
+@import "tailwindcss";
+
+@theme {
+  --color-island-ink: #2D2A4F;
+  --color-island-lilac: #9B7BFF;
+  --color-island-pink: #FFB8C8;
+  --color-island-yellow: #FFD97A;
+  --color-island-mint: #A7F3D0;
+  --color-island-bg: #F4EEFF;
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+    background-color: #F4EEFF;
+    color: #2D2A4F;
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+.island-card {
+  background: rgba(255, 255, 255, 0.9);
+  border-radius: 1.5rem;
+  box-shadow: 0 12px 32px -12px rgba(45, 42, 79, 0.12);
+  border: 1px solid rgba(155, 123, 255, 0.14);
+}
