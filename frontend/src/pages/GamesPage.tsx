@@ -121,6 +121,46 @@ const GAME_RULES: Record<string, GameRuleSet> = {
     ],
     tip: 'Ada sakiniysen ipucun çok açık olursa hain mekanı tahmin edebilir; çok kapalı olursa sen şüphe çekebilirsin.',
   },
+  BATTLESHIP: {
+    steps: [
+      '6x6 ada denizinde her oyuncunun 3 gemisi (toplam 7 hücre) rastgele ve gizli şekilde yerleştirilir.',
+      'Sıran geldiğinde Rakip Denizi ızgarasından bir hücreye ateş et; isabet ettirirsen +25 puan alır ve bir atış hakkı daha kazanırsın.',
+      'Iskaladığında sıra rakibe geçer; rakibin tüm 7 gemi hücresini ilk batıran oyuncu +140 zafer bonusuyla kazanır.',
+    ],
+    tip: 'Bir gemiye isabet ettirdiğinde geminin devamını bulmak için hemen yatay veya dikey komşu karelere ateş et.',
+  },
+  WORDLE_DUEL: {
+    steps: [
+      'Tüm oyuncular aynı 5 harfli gizli Türkçe kelimeyi en fazla 6 denemede eş zamanlı olarak bulmaya çalışır.',
+      'Her tahminde doğru yerdeki harfler yeşil, kelimede olup yeri yanlış harfler sarı, kelimede olmayan harfler gri görünür.',
+      'Kelimeyi ilk çözen en yüksek hız ve az deneme bonusunu alır; herkes tamamladığında en yüksek puanlı oyuncu kazanır.',
+    ],
+    tip: 'İlk iki tahminde sık kullanılan sesli ve sessiz harfleri taramak gizli kelimeyi hızla daraltır.',
+  },
+  EMOJI_GUESS: {
+    steps: [
+      '5 tur boyunca ekrana gelen emoji dizisinden ünlü film, dizi veya masalı 15 saniye içinde tahmin et.',
+      '4 şıktan doğru olanı ne kadar erken seçersen o kadar fazla hız bonusu puanı kazanırsın.',
+      'Tüm oyuncular yanıtladığında doğru cevap açıklanır ve 5 tur sonunda en yüksek puanı toplayan şampiyon olur.',
+    ],
+    tip: 'Emojileri tek tek değil bir hikâye sırası gibi okuyarak doğru şıkkı saniyeler içinde yakalayabilirsin.',
+  },
+  RPS_BLITZ: {
+    steps: [
+      '5 turluk gizli kapışmada tüm oyuncular aynı anda Taş, Kağıt veya Makas seçimini kilitler.',
+      'İstersen seçiminden önce "2x Blöf Riski" anahtarını açabilirsin: en az bir rakibi yenersen galibiyet puanın ikiye katlanır, kazanamazsan -20 blöf cezası alırsın.',
+      'Herkes seçimini kilitlediğinde hamleler açılır, puanlar hesaplanır ve 5 tur sonunda zirvedeki oyuncu kazanır.',
+    ],
+    tip: 'Rakiplerinin önceki tur eğilimlerini takip edip emin olduğun turlarda 2x blöf riskini açmak büyük fark yaratır.',
+  },
+  HOT_POTATO: {
+    steps: [
+      'Her oyuncu 3 canla başlar; bomba elindeyken ekrandaki 2 harfli heceyi içeren, daha önce kullanılmamış en az 3 harfli bir Türkçe kelime yazıp pasla.',
+      'Her geçerli pas +25 puan kazandırır ve bombayı sıradaki oyuncuya gönderir; ancak fitilin ne zaman patlayacağı gizlidir!',
+      'Bomba elinde patlayan oyuncu 1 can kaybeder; son ayakta kalan veya turlar sonunda en yüksek puana ulaşan oyuncu kazanır.',
+    ],
+    tip: 'Sıra sana gelmeden önce ekrandaki heceye bakıp aklında birkaç kelime hazırlamak panik anında can kurtarır.',
+  },
 };
 
 export function GamesPage() {
@@ -277,10 +317,10 @@ export function GamesPage() {
           </div>
           <div>
             <h2 className="text-lg font-bold text-[#2D2A4F]">
-              OyunAdası&apos;nda 14 Mini Oyunun Tamamı Canlı!
+              OyunAdası&apos;nda 19 Mini Oyunun Tamamı Canlı!
             </h2>
             <p className="text-xs text-[#2D2A4F]/75 leading-relaxed">
-              Masa, kart, kelime, hız, müzik, parti ve sosyal çıkarım kategorilerindeki tüm oyunlar hemen oynanabilir. Bir oyun seç, odanı aç ve arkadaşlarını davet et!
+              Strateji, masa, kart, kelime, hız, eğlence, blöf, müzik, parti ve sosyal çıkarım kategorilerindeki tüm oyunlar hemen oynanabilir. Bir oyun seç, odanı aç ve arkadaşlarını davet et!
             </p>
           </div>
         </div>

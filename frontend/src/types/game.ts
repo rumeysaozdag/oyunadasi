@@ -116,6 +116,11 @@ export interface GameSessionView {
     | 'TRUTH_OR_DARE'
     | 'GUESS_SONG'
     | 'SECRET_TRAITOR'
+    | 'BATTLESHIP'
+    | 'WORDLE_DUEL'
+    | 'EMOJI_GUESS'
+    | 'RPS_BLITZ'
+    | 'HOT_POTATO'
     | string;
   matchId: number | null;
   phase: 'ACTIVE' | 'ROUND_END' | 'FINISHED' | string;

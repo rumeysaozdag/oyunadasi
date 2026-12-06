@@ -40,7 +40,12 @@ public class LocalSeedConfig {
                     game("WORD_CHAIN", "Kelime Zinciri", "Son harften yeni Türkçe kelime türet, zinciri koparmadan en yüksek puanı topla!", "Kelime", 2, 4, "#99F6E4"),
                     game("TRUTH_OR_DARE", "Doğruluk mu Cesaret mi?", "Doğruluk sorusunu yanıtla veya eğlenceli cesaret görevini tamamla, arkadaşlarından bonus oy topla!", "Parti", 2, 4, "#FBCFE8"),
                     game("GUESS_SONG", "Şarkıyı Bil", "Şarkı ipucu ve melodiden parçayı tanı, süre dolmadan doğru şıkkı seçip puanları kap!", "Müzik", 2, 4, "#BAE6FD"),
-                    game("SECRET_TRAITOR", "Gizli Hain", "Aralarındaki gizli haini tek ipucuyla bul veya hain olarak gizli mekanı belli etmeden kaç!", "Sosyal Çıkarım", 3, 4, "#FCA5A5")
+                    game("SECRET_TRAITOR", "Gizli Hain", "Aralarındaki gizli haini tek ipucuyla bul veya hain olarak gizli mekanı belli etmeden kaç!", "Sosyal Çıkarım", 3, 4, "#FCA5A5"),
+                    game("BATTLESHIP", "Amiral Battı: Ada Filosu", "6x6 ada denizinde korsan gemilerini koru, rakip filoyu isabetli atışlarla ilk sen batır!", "Strateji", 2, 2, "#7DD3FC"),
+                    game("WORDLE_DUEL", "Wordle Düellosu", "Aynı 5 harfli gizli Türkçe kelimeyi yeşil ve sarı ipuçlarıyla rakiplerinden önce çöz!", "Kelime", 2, 4, "#86EFAC"),
+                    game("EMOJI_GUESS", "Emoji Bilmecesi", "Emoji dizilerinden ünlü film, dizi ve masalları süre dolmadan herkesten önce tahmin et!", "Eğlence", 2, 4, "#FDE047"),
+                    game("RPS_BLITZ", "Blöf Taş-Kağıt-Makas", "5 turluk gizli Taş-Kağıt-Makas kapışmasında 2x blöf riskiyle puanını katla!", "Blöf & Hız", 2, 4, "#F9A8D4"),
+                    game("HOT_POTATO", "Bomba Patlamadan", "Verilen 2 harfli heceyi içeren kelimeyi hızla yazıp bombayı pasla; elinde patlayan can kaybeder!", "Parti & Hız", 2, 4, "#FCA5A5")
             );
             for (GameType g : seedGames) {
                 if (gameTypeRepository.findByCode(g.getCode()).isEmpty()) {

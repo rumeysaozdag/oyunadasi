@@ -181,6 +181,61 @@ export const FALLBACK_GAMES: GameType[] = [
     maxPlayers: 4,
     themeColor: '#FCA5A5',
   },
+  {
+    id: 15,
+    code: 'BATTLESHIP',
+    name: 'Amiral Battı: Ada Filosu',
+    description:
+      '6x6 ada denizinde korsan gemilerini koru, rakip filoyu isabetli atışlarla ilk sen batır!',
+    category: 'Strateji',
+    minPlayers: 2,
+    maxPlayers: 2,
+    themeColor: '#7DD3FC',
+  },
+  {
+    id: 16,
+    code: 'WORDLE_DUEL',
+    name: 'Wordle Düellosu',
+    description:
+      'Aynı 5 harfli gizli Türkçe kelimeyi yeşil ve sarı ipuçlarıyla rakiplerinden önce çöz!',
+    category: 'Kelime',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#86EFAC',
+  },
+  {
+    id: 17,
+    code: 'EMOJI_GUESS',
+    name: 'Emoji Bilmecesi',
+    description:
+      'Emoji dizilerinden ünlü film, dizi ve masalları süre dolmadan herkesten önce tahmin et!',
+    category: 'Eğlence',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#FDE047',
+  },
+  {
+    id: 18,
+    code: 'RPS_BLITZ',
+    name: 'Blöf Taş-Kağıt-Makas',
+    description:
+      '5 turluk gizli Taş-Kağıt-Makas kapışmasında 2x blöf riskiyle puanını katla!',
+    category: 'Blöf & Hız',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#F9A8D4',
+  },
+  {
+    id: 19,
+    code: 'HOT_POTATO',
+    name: 'Bomba Patlamadan',
+    description:
+      'Verilen 2 harfli heceyi içeren kelimeyi hızla yazıp bombayı pasla; elinde patlayan can kaybeder!',
+    category: 'Parti & Hız',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#FCA5A5',
+  },
 ];
 
 async function apiRequest<T>(
