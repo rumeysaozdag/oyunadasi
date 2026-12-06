@@ -107,6 +107,15 @@ export interface GameSessionView {
     | 'DRAW_AND_GUESS'
     | 'MEMORY_DUEL'
     | 'CONNECT_FOUR'
+    | 'LUDO'
+    | 'CARD_WAR'
+    | 'SNAKES_LADDERS'
+    | 'DESCRIBE_IT'
+    | 'REFLEX_DUEL'
+    | 'WORD_CHAIN'
+    | 'TRUTH_OR_DARE'
+    | 'GUESS_SONG'
+    | 'SECRET_TRAITOR'
     | string;
   matchId: number | null;
   phase: 'ACTIVE' | 'ROUND_END' | 'FINISHED' | string;

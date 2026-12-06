@@ -1,10 +1,19 @@
 import { LogOut, RotateCcw, Trophy } from 'lucide-react';
 import type { GameSessionView, RoomDto } from '../../types/game';
 import { AvatarBadge } from '../AvatarBadge';
+import { CardWarGame } from './CardWarGame';
 import { ConnectFourGame } from './ConnectFourGame';
+import { DescribeItGame } from './DescribeItGame';
 import { DrawAndGuessGame } from './DrawAndGuessGame';
+import { GuessSongGame } from './GuessSongGame';
+import { LudoGame } from './LudoGame';
 import { MemoryDuelGame } from './MemoryDuelGame';
 import { QuizArenaGame } from './QuizArenaGame';
+import { ReflexDuelGame } from './ReflexDuelGame';
+import { SecretTraitorGame } from './SecretTraitorGame';
+import { SnakesAndLaddersGame } from './SnakesAndLaddersGame';
+import { TruthOrDareGame } from './TruthOrDareGame';
+import { WordChainGame } from './WordChainGame';
 import { XoxArenaGame } from './XoxArenaGame';
 
 interface GameArenaProps {
@@ -158,6 +167,87 @@ export function GameArena({
             session={session}
             players={room.players}
             currentUserId={currentUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'LUDO' && (
+          <LudoGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'CARD_WAR' && (
+          <CardWarGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'SNAKES_LADDERS' && (
+          <SnakesAndLaddersGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'DESCRIBE_IT' && (
+          <DescribeItGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'WORD_CHAIN' && (
+          <WordChainGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'TRUTH_OR_DARE' && (
+          <TruthOrDareGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'REFLEX_DUEL' && (
+          <ReflexDuelGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'GUESS_SONG' && (
+          <GuessSongGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'SECRET_TRAITOR' && (
+          <SecretTraitorGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            hostUserId={room.hostUserId}
             onAction={onAction}
           />
         )}

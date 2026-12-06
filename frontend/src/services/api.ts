@@ -82,6 +82,105 @@ export const FALLBACK_GAMES: GameType[] = [
     maxPlayers: 2,
     themeColor: '#93C5FD',
   },
+  {
+    id: 6,
+    code: 'LUDO',
+    name: 'Ludo (Kızma Birader)',
+    description:
+      'Zarı at, iki piyonunu 28 karelik ada parkurundan güvenle eve ulaştır ve rakiplerini başa gönder!',
+    category: 'Masa Oyunu',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#FFD97A',
+  },
+  {
+    id: 7,
+    code: 'CARD_WAR',
+    name: 'Kart Savaşı',
+    description:
+      'Renk veya sayı eşleştir, PAS ve +2 aksiyon kartlarıyla elindeki kartları ilk sen bitir!',
+    category: 'Kart',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#FFB8C8',
+  },
+  {
+    id: 8,
+    code: 'SNAKES_LADDERS',
+    name: 'Yılanlar ve Merdivenler',
+    description:
+      'Merdivenlerden hızla tırman, yılanlardan kaç ve 50. kareye ilk ulaşan şampiyon ol!',
+    category: 'Masa Oyunu',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#A7F3D0',
+  },
+  {
+    id: 9,
+    code: 'DESCRIBE_IT',
+    name: 'Anlat Bakalım',
+    description:
+      'Yasaklı kelimeleri kullanmadan ipucu ver, arkadaşların gizli kelimeyi hızla tahmin etsin!',
+    category: 'Kelime',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#E2D6FF',
+  },
+  {
+    id: 10,
+    code: 'REFLEX_DUEL',
+    name: 'Refleks Savaşı',
+    description:
+      'Yeşil ışık yanar yanmaz en hızlı sen bas, erken basma cezasına yakalanmadan 5 turu kazan!',
+    category: 'Hız',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#C4B5FD',
+  },
+  {
+    id: 11,
+    code: 'WORD_CHAIN',
+    name: 'Kelime Zinciri',
+    description:
+      'Son harften yeni Türkçe kelime türet, zinciri koparmadan en yüksek puanı topla!',
+    category: 'Kelime',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#99F6E4',
+  },
+  {
+    id: 12,
+    code: 'TRUTH_OR_DARE',
+    name: 'Doğruluk mu Cesaret mi?',
+    description:
+      'Doğruluk sorusunu yanıtla veya eğlenceli cesaret görevini tamamla, arkadaşlarından bonus oy topla!',
+    category: 'Parti',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#FBCFE8',
+  },
+  {
+    id: 13,
+    code: 'GUESS_SONG',
+    name: 'Şarkıyı Bil',
+    description:
+      'Şarkı ipucu ve melodiden parçayı tanı, süre dolmadan doğru şıkkı seçip puanları kap!',
+    category: 'Müzik',
+    minPlayers: 2,
+    maxPlayers: 4,
+    themeColor: '#BAE6FD',
+  },
+  {
+    id: 14,
+    code: 'SECRET_TRAITOR',
+    name: 'Gizli Hain',
+    description:
+      'Aralarındaki gizli haini tek ipucuyla bul veya hain olarak gizli mekanı belli etmeden kaç!',
+    category: 'Sosyal Çıkarım',
+    minPlayers: 3,
+    maxPlayers: 4,
+    themeColor: '#FCA5A5',
+  },
 ];
 
 async function apiRequest<T>(

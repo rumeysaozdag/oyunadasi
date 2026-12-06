@@ -49,91 +49,79 @@ const GAME_RULES: Record<string, GameRuleSet> = {
     ],
     tip: 'Orta sütunu kontrol etmek hem kendi dörtlünü kurmanı hem rakibin çapraz hamlelerini kesmeni kolaylaştırır.',
   },
+  LUDO: {
+    steps: [
+      'Her oyuncunun başlangıç alanında 2 piyonu vardır; piyonunu 28 karelik ada parkuruna çıkarmak için 6 atmalısın.',
+      'Zar attıktan sonra ilerletebileceğin piyonu seç; 6 attığında ekstra tur hakkı kazanırsın.',
+      'Rakibinin piyonunun bulunduğu kareye inersen onu başlangıca gönderir (+30 bonus), iki piyonunu da eve ulaştıran ilk oyuncu şampiyon olur.',
+    ],
+    tip: 'İki piyonunu aynı anda parkura çıkarmak hem hamle esnekliği sağlar hem de yakalanma riskini dağıtır.',
+  },
+  CARD_WAR: {
+    steps: [
+      'Her oyuncu 5 pastel kartla başlar; sıran geldiğinde ortadaki kartla aynı renk veya aynı değerde bir kart oyna.',
+      'PAS kartı bir sonraki oyuncunun sırasını atlatır, +2 kartı ise sonraki oyuncuya 2 kart çektirip turunu geçer.',
+      'Oynayabileceğin kart yoksa desteden kart çek; elindeki tüm kartları ilk bitiren oyuncu oyunu kazanır.',
+    ],
+    tip: 'Aksiyon kartlarını (PAS ve +2) rakiplerinin elinde 1-2 kart kaldığı kritik anlara saklamak büyük fark yaratır.',
+  },
+  SNAKES_LADDERS: {
+    steps: [
+      'Oyuncular 0. kareden başlar ve sırayla zar atarak 50 karelik ada parkurunda ilerler.',
+      'Merdiven başına denk gelirsen hızla yukarı tırmanıp +15 bonus puan kazanırsın; yılan başına inersen kuyruğuna geri kayarsın.',
+      '50. kareye ilk ulaşan oyuncu yarışı +130 puanla kazanır.',
+    ],
+    tip: 'Merdivenlerin olduğu kareler seni bir anda öne geçirir; geride kalsan bile tek bir tırmanışla liderliği kapabilirsin.',
+  },
+  DESCRIBE_IT: {
+    steps: [
+      'Her turda bir oyuncu anlatıcı olur ve yalnızca kendisine görünen gizli kelimeyi ipuçlarıyla anlatır.',
+      'Anlatıcı gizli kelimeyi ve karttaki yasaklı kelimeleri ipucunda kullanamaz; sunucu bunu anında kontrol eder.',
+      'Diğer oyuncular kelimeyi tahmin eder; doğru bilen +110, anlatıcı +50 puan kazanır ve tur sonraki oyuncuya geçer.',
+    ],
+    tip: 'Yasaklı kelimelere yaklaşmadan çağrışım yapan kısa ve net ipuçları vermek tahmin hızını artırır.',
+  },
+  REFLEX_DUEL: {
+    steps: [
+      '5 turluk düelloda tüm oyuncular aynı anda bekler; kırmızı/sarı ekranda ışık yeşile dönene kadar sakın basma.',
+      'Yeşil sinyal yanar yanmaz en hızlı basan oyuncu +100 puan kazanır; 2. olan +60, diğerleri +30 puan alır.',
+      'Işık yeşile dönmeden basarsan erken basma cezası (-20 puan) alırsın; 5 tur sonunda en yüksek puanlı oyuncu kazanır.',
+    ],
+    tip: 'Gecikme süresi her turda rastgele değişir; ritmi tahmin etmeye çalışmak yerine renk değişimine odaklan.',
+  },
+  WORD_CHAIN: {
+    steps: [
+      'Oyun rastgele bir Türkçe ada kelimesiyle başlar; sırası gelen oyuncu önceki kelimenin son harfiyle başlayan yeni bir kelime yazar.',
+      'Kelimeler en az 3 harfli olmalı ve daha önce zincirde kullanılmamış olmalıdır; kelime uzadıkça aldığın puan artar.',
+      'Kelime bulamazsan pas geçebilirsin (-10 puan); 8 kelimelik zincir tamamlandığında en yüksek puanı toplayan kazanır.',
+    ],
+    tip: 'Daha uzun ve yaratıcı kelimeler yazmak harf başına ekstra puan kazandırarak liderliği getirir.',
+  },
+  TRUTH_OR_DARE: {
+    steps: [
+      'Sırası gelen oyuncu Doğruluk mu yoksa Cesaret mi seçeceğine karar verir ve ekrana gelen görevi yanıtlar (+40 puan).',
+      'İstersen görevi pas geçip sırayı devredebilirsin; yanıtını tamamladığında diğer oyuncular oylama aşamasına geçer.',
+      'Arkadaşlarından gelen her "Harika!" oyu +15 bonus puan kazandırır; tüm turlar bittiğinde en yüksek puanlı oyuncu kazanır.',
+    ],
+    tip: 'Yaratıcı ve esprili yanıtlar arkadaşlarından tam oy alarak bonus puanları toplamanı sağlar.',
+  },
+  GUESS_SONG: {
+    steps: [
+      '5 tur boyunca her şarkı için sanatçı/dönem ipucu ve kısa melodi çalma seçeneği sunulur.',
+      '15 saniyelik süre dolmadan 4 şıktan doğru şarkıyı seç; ne kadar hızlı doğru bilirsen o kadar çok hız bonusu kazanırsın.',
+      'Tur sonunda doğru yanıt açıklanır ve 5 tur tamamlandığında zirvedeki müzik ustası kazanır.',
+    ],
+    tip: 'Melodi çal butonunu dinleyip sanatçı ipucuyla birleştirmek şıklar arasında hızla karar vermeni sağlar.',
+  },
+  SECRET_TRAITOR: {
+    steps: [
+      'Oyun başında rastgele bir oyuncu Gizli Hain seçilir; diğer oyuncular gizli ada mekanını görürken hain mekanı bilmez.',
+      'İpucu turunda herkes tek bir kısa ipucu yazar: ada sakinleri mekanı açık etmeden birbirini tanımalı, hain ise fark edilmemelidir.',
+      'Oylama turunda herkes şüphelendiği kişiye oy verir; hain yakalanırsa ada sakinleri, kaçarsa hain +150 puanla kazanır.',
+    ],
+    tip: 'Ada sakiniysen ipucun çok açık olursa hain mekanı tahmin edebilir; çok kapalı olursa sen şüphe çekebilirsin.',
+  },
 };
-
-interface UpcomingGame {
-  name: string;
-  emoji: string;
-  category: string;
-  players: string;
-  description: string;
-  badgeBg: string;
-}
-
-const UPCOMING_GAMES: UpcomingGame[] = [
-  {
-    name: 'Ludo',
-    emoji: '🎲',
-    category: 'Klasik Masa',
-    players: '2-4 Oyuncu',
-    description: 'Zarı at, piyonlarını güvenle eve ulaştır ve rakiplerini başlangıca gönder!',
-    badgeBg: '#FFD97A',
-  },
-  {
-    name: 'Kart Savaşı',
-    emoji: '🃏',
-    category: 'Kart & Strateji',
-    players: '2-4 Oyuncu',
-    description: 'Renk ve sayı eşleştir, özel aksiyon kartlarıyla elini ilk bitiren sen ol.',
-    badgeBg: '#FFB8C8',
-  },
-  {
-    name: 'Yılanlar ve Merdivenler',
-    emoji: '🪜',
-    category: 'Şans & Masa',
-    players: '2-4 Oyuncu',
-    description: 'Merdivenlerden hızla tırman, yılanlardan kaç ve 100. kareye ilk ulaş!',
-    badgeBg: '#A7F3D0',
-  },
-  {
-    name: 'Anlat Bakalım',
-    emoji: '🗣️',
-    category: 'Parti',
-    players: '2-6 Oyuncu',
-    description: 'Yasaklı kelimelere takılmadan takımına en çok kavramı süre dolmadan anlat.',
-    badgeBg: '#E2D6FF',
-  },
-  {
-    name: 'Refleks Savaşı',
-    emoji: '⚡',
-    category: 'Hız & Refleks',
-    players: '2-4 Oyuncu',
-    description: 'Sinyal yandığı anda en hızlı tepkiyi ver, milisaniyelerle düelloyu kazan!',
-    badgeBg: '#FFD97A',
-  },
-  {
-    name: 'Kelime Zinciri',
-    emoji: '🔤',
-    category: 'Kelime',
-    players: '2-6 Oyuncu',
-    description: 'Önceki kelimenin son harfiyle yeni kelime türet, süre dolmadan zinciri sürdür.',
-    badgeBg: '#BAE6FD',
-  },
-  {
-    name: 'Doğruluk mu Cesaret mi?',
-    emoji: '🎭',
-    category: 'Sosyal Parti',
-    players: '2-8 Oyuncu',
-    description: 'Eğlenceli ada kartlarıyla arkadaş grubuna neşeli sorular ve meydan okumalar.',
-    badgeBg: '#FFB8C8',
-  },
-  {
-    name: 'Şarkıyı Bil',
-    emoji: '🎵',
-    category: 'Müzik',
-    players: '2-6 Oyuncu',
-    description: 'Kısa melodi ipuçlarından şarkıyı ve sanatçıyı herkesten önce tahmin et!',
-    badgeBg: '#E2D6FF',
-  },
-  {
-    name: 'Gizli Hain',
-    emoji: '🕵️',
-    category: 'Sosyal Çıkarım',
-    players: '4-8 Oyuncu',
-    description: 'Adadaki görevleri tamamla, tartışma turlarında ipuçlarını topla ve haini bul!',
-    badgeBg: '#A7F3D0',
-  },
-];
 
 export function GamesPage() {
   const { games, gamesFromApi } = useAppStore();
@@ -281,56 +269,24 @@ export function GamesPage() {
         })}
       </div>
 
-      {/* Yakında Adaya Gelecek Oyunlar */}
-      <section className="space-y-4 pt-2">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <div className="w-9 h-9 rounded-2xl bg-[#FFD97A]/70 flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-[#2D2A4F]" />
-            </div>
-            <div>
-              <h2 className="text-xl font-bold">Yakında Adaya Gelecek Oyunlar</h2>
-              <p className="text-xs text-[#2D2A4F]/70">
-                Yol haritamızdaki yeni çok oyunculu mini oyunlar çok yakında OyunAdası&apos;nda!
-              </p>
-            </div>
+      {/* Tüm Ada Oyunları Yayında Kutlama Bandı */}
+      <section className="island-card p-6 bg-gradient-to-r from-[#FFF7DF] via-[#F4EEFF] to-[#E6FFF4] flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="flex items-center gap-3.5">
+          <div className="w-11 h-11 rounded-2xl bg-[#FFD97A] flex items-center justify-center shrink-0">
+            <Sparkles className="w-5 h-5 text-[#2D2A4F]" />
           </div>
-          <span className="px-3 py-1 rounded-full bg-[#E9DFFF] text-[#5B4BB7] text-xs font-bold">
-            {UPCOMING_GAMES.length} Yeni Oyun Planlandı
-          </span>
+          <div>
+            <h2 className="text-lg font-bold text-[#2D2A4F]">
+              OyunAdası&apos;nda 14 Mini Oyunun Tamamı Canlı!
+            </h2>
+            <p className="text-xs text-[#2D2A4F]/75 leading-relaxed">
+              Masa, kart, kelime, hız, müzik, parti ve sosyal çıkarım kategorilerindeki tüm oyunlar hemen oynanabilir. Bir oyun seç, odanı aç ve arkadaşlarını davet et!
+            </p>
+          </div>
         </div>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {UPCOMING_GAMES.map((upcoming) => (
-            <article
-              key={upcoming.name}
-              className="island-card p-5 flex flex-col justify-between gap-3 bg-white/75 border-dashed border-[#9B7BFF]/25"
-            >
-              <div className="space-y-2">
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-2xl leading-none" aria-hidden="true">
-                    {upcoming.emoji}
-                  </span>
-                  <span
-                    className="px-2.5 py-1 rounded-full text-[11px] font-bold text-[#2D2A4F]"
-                    style={{ backgroundColor: upcoming.badgeBg }}
-                  >
-                    Yakında
-                  </span>
-                </div>
-                <h3 className="text-base font-bold text-[#2D2A4F]">{upcoming.name}</h3>
-                <p className="text-xs text-[#2D2A4F]/70 leading-relaxed">
-                  {upcoming.description}
-                </p>
-              </div>
-
-              <div className="flex items-center justify-between pt-2 border-t border-[#9B7BFF]/10 text-[11px] font-medium text-[#2D2A4F]/65">
-                <span>{upcoming.category}</span>
-                <span>{upcoming.players}</span>
-              </div>
-            </article>
-          ))}
-        </div>
+        <span className="px-3.5 py-1.5 rounded-full bg-[#A7F3D0] text-[#2D2A4F] text-xs font-bold shrink-0">
+          {games.length} Aktif Oyun
+        </span>
       </section>
     </div>
   );

@@ -26,18 +26,26 @@ public class LocalSeedConfig {
             QuizQuestionRepository quizQuestionRepository
     ) {
         return args -> {
-            if (gameTypeRepository.count() == 0) {
-                gameTypeRepository.saveAll(List.of(
-                        game("XOX_ARENA", "XOX Arena", "İki kişilik klasik strateji düellosu. Sıra tabanlı hamleler, anlık kazanan kontrolü ve hızlı rövanş!", "Strateji", 2, 2, "#9B7BFF"),
-                        game("QUIZ_ARENA", "Bilgi Arenası", "Genel kültür ve eğlenceli kategorilerde süre sınırlı gerçek zamanlı bilgi yarışı.", "Bilgi", 2, 4, "#FFD97A"),
-                        game("DRAW_AND_GUESS", "Çiz ve Tahmin Et", "Rastgele seçilen kelimeyi çizerek anlat, arkadaşların hızla tahmin edip puan toplasın!", "Yaratıcılık", 2, 4, "#FFB8C8"),
-                        game("MEMORY_DUEL", "Hafıza Düellosu", "Kartları eşleştir, en az hamleyle en yüksek skoru topla ve hafızanı kanıtla.", "Hafıza", 2, 4, "#A7F3D0")
-                ));
-            }
-            if (gameTypeRepository.findByCode("CONNECT_FOUR").isEmpty()) {
-                gameTypeRepository.save(
-                        game("CONNECT_FOUR", "Dörtle Kazan", "Sırayla disklerini bırak; yatay, dikey veya çapraz olarak 4 diski ilk hizalayan kazanır!", "Strateji", 2, 2, "#93C5FD")
-                );
+            List<GameType> seedGames = List.of(
+                    game("XOX_ARENA", "XOX Arena", "İki kişilik klasik strateji düellosu. Sıra tabanlı hamleler, anlık kazanan kontrolü ve hızlı rövanş!", "Strateji", 2, 2, "#9B7BFF"),
+                    game("QUIZ_ARENA", "Bilgi Arenası", "Genel kültür ve eğlenceli kategorilerde süre sınırlı gerçek zamanlı bilgi yarışı.", "Bilgi", 2, 4, "#FFD97A"),
+                    game("DRAW_AND_GUESS", "Çiz ve Tahmin Et", "Rastgele seçilen kelimeyi çizerek anlat, arkadaşların hızla tahmin edip puan toplasın!", "Yaratıcılık", 2, 4, "#FFB8C8"),
+                    game("MEMORY_DUEL", "Hafıza Düellosu", "Kartları eşleştir, en az hamleyle en yüksek skoru topla ve hafızanı kanıtla.", "Hafıza", 2, 4, "#A7F3D0"),
+                    game("CONNECT_FOUR", "Dörtle Kazan", "Sırayla disklerini bırak; yatay, dikey veya çapraz olarak 4 diski ilk hizalayan kazanır!", "Strateji", 2, 2, "#93C5FD"),
+                    game("LUDO", "Ludo (Kızma Birader)", "Zarı at, iki piyonunu 28 karelik ada parkurundan güvenle eve ulaştır ve rakiplerini başa gönder!", "Masa Oyunu", 2, 4, "#FFD97A"),
+                    game("CARD_WAR", "Kart Savaşı", "Renk veya sayı eşleştir, PAS ve +2 aksiyon kartlarıyla elindeki kartları ilk sen bitir!", "Kart", 2, 4, "#FFB8C8"),
+                    game("SNAKES_LADDERS", "Yılanlar ve Merdivenler", "Merdivenlerden hızla tırman, yılanlardan kaç ve 50. kareye ilk ulaşan şampiyon ol!", "Masa Oyunu", 2, 4, "#A7F3D0"),
+                    game("DESCRIBE_IT", "Anlat Bakalım", "Yasaklı kelimeleri kullanmadan ipucu ver, arkadaşların gizli kelimeyi hızla tahmin etsin!", "Kelime", 2, 4, "#E2D6FF"),
+                    game("REFLEX_DUEL", "Refleks Savaşı", "Yeşil ışık yanar yanmaz en hızlı sen bas, erken basma cezasına yakalanmadan 5 turu kazan!", "Hız", 2, 4, "#C4B5FD"),
+                    game("WORD_CHAIN", "Kelime Zinciri", "Son harften yeni Türkçe kelime türet, zinciri koparmadan en yüksek puanı topla!", "Kelime", 2, 4, "#99F6E4"),
+                    game("TRUTH_OR_DARE", "Doğruluk mu Cesaret mi?", "Doğruluk sorusunu yanıtla veya eğlenceli cesaret görevini tamamla, arkadaşlarından bonus oy topla!", "Parti", 2, 4, "#FBCFE8"),
+                    game("GUESS_SONG", "Şarkıyı Bil", "Şarkı ipucu ve melodiden parçayı tanı, süre dolmadan doğru şıkkı seçip puanları kap!", "Müzik", 2, 4, "#BAE6FD"),
+                    game("SECRET_TRAITOR", "Gizli Hain", "Aralarındaki gizli haini tek ipucuyla bul veya hain olarak gizli mekanı belli etmeden kaç!", "Sosyal Çıkarım", 3, 4, "#FCA5A5")
+            );
+            for (GameType g : seedGames) {
+                if (gameTypeRepository.findByCode(g.getCode()).isEmpty()) {
+                    gameTypeRepository.save(g);
+                }
             }
             if (achievementRepository.count() == 0) {
                 achievementRepository.saveAll(List.of(
