@@ -101,7 +101,13 @@ export interface RoomEvent {
 
 export interface GameSessionView {
   roomCode: string;
-  gameCode: 'XOX_ARENA' | 'QUIZ_ARENA' | 'DRAW_AND_GUESS' | 'MEMORY_DUEL' | string;
+  gameCode:
+    | 'XOX_ARENA'
+    | 'QUIZ_ARENA'
+    | 'DRAW_AND_GUESS'
+    | 'MEMORY_DUEL'
+    | 'CONNECT_FOUR'
+    | string;
   matchId: number | null;
   phase: 'ACTIVE' | 'ROUND_END' | 'FINISHED' | string;
   round: number;
@@ -194,4 +200,14 @@ export interface RoomInviteResponse {
   invitePath: string;
   invitedUserId: number;
   invitedUsername: string;
+}
+
+export interface RoomInviteNotification {
+  type: 'ROOM_INVITE' | string;
+  roomCode: string;
+  gameName: string;
+  invitePath: string;
+  fromUserId: number;
+  fromUsername: string;
+  timestamp: string;
 }

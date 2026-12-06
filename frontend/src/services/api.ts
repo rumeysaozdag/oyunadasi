@@ -71,6 +71,17 @@ export const FALLBACK_GAMES: GameType[] = [
     maxPlayers: 4,
     themeColor: '#A7F3D0',
   },
+  {
+    id: 5,
+    code: 'CONNECT_FOUR',
+    name: 'Dörtle Kazan',
+    description:
+      'Disklerini sırayla bırak; yatay, dikey veya çapraz 4 diski ilk hizalayan strateji ustası kazanır!',
+    category: 'Strateji',
+    minPlayers: 2,
+    maxPlayers: 2,
+    themeColor: '#93C5FD',
+  },
 ];
 
 async function apiRequest<T>(

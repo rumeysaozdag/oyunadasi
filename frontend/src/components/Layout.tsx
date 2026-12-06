@@ -2,6 +2,7 @@ import { NavLink, Outlet } from 'react-router-dom';
 import { Gamepad2, Home, LogOut, Trophy, User, Users } from 'lucide-react';
 import { IslandLogo } from './IslandLogo';
 import { AvatarBadge } from './AvatarBadge';
+import { NotificationToast } from './NotificationToast';
 import { useAppStore } from '../store/useAppStore';
 
 const navItems = [
@@ -95,6 +96,8 @@ export function Layout() {
           </div>
         </div>
       </header>
+
+      <NotificationToast />
 
       <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-6 pb-24 md:pb-10">
         <Outlet />

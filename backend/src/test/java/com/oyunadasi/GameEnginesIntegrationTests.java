@@ -42,6 +42,7 @@ class GameEnginesIntegrationTests {
         ensureGame("QUIZ_ARENA", "Bilgi Arenası", "Bilgi", 2, 4);
         ensureGame("DRAW_AND_GUESS", "Çiz ve Tahmin Et", "Yaratıcılık", 2, 4);
         ensureGame("MEMORY_DUEL", "Hafıza Düellosu", "Hafıza", 2, 4);
+        ensureGame("CONNECT_FOUR", "Dörtle Kazan", "Strateji", 2, 2);
     }
 
     @Test
@@ -172,6 +173,120 @@ class GameEnginesIntegrationTests {
         performAction(code, p1.token, "FLIP_CARD", "{\"index\":1}")
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.state.moves").value(1));
+    }
+
+    @Test
+    void connectFourEnforcesTurnsGravityColumnLimitAndWinDetection() throws Exception {
+        PlayerAuth p1 = createGuest("C4P1");
+        PlayerAuth p2 = createGuest("C4P2");
+        String code = startMatch("CONNECT_FOUR", p1.token, p2.token);
+
+        // Başlangıç tahtası 6x7 (42 hücre) ve boş olmalı
+        MvcResult initRes = mockMvc.perform(get("/api/games/sessions/" + code)
+                        .header("Authorization", "Bearer " + p1.token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.phase").value("ACTIVE"))
+                .andExpect(jsonPath("$.state.rows").value(6))
+                .andExpect(jsonPath("$.state.cols").value(7))
+                .andExpect(jsonPath("$.state.lastMove").isEmpty())
+                .andReturn();
+        JsonNode initState = objectMapper.readTree(initRes.getResponse().getContentAsString()).get("state");
+        assertThat(initState.get("board")).hasSize(42);
+        assertThat(initState.get("playerNumbers").get(String.valueOf(p1.userId)).asInt()).isEqualTo(1);
+        assertThat(initState.get("playerNumbers").get(String.valueOf(p2.userId)).asInt()).isEqualTo(2);
+
+        // Sıra dışı oyuncu ilk hamleyi yapamamalı
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":0}")
+                .andExpect(status().isForbidden());
+
+        // Sınır dışı sütun reddedilmeli
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":7}")
+                .andExpect(status().isBadRequest());
+
+        // Yerçekimi: P1 sütun 0'a bıraktığında en alt satıra (row=5, index=35) düşmeli
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":0}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state.board[35]").value(1))
+                .andExpect(jsonPath("$.state.lastMove.row").value(5))
+                .andExpect(jsonPath("$.state.lastMove.col").value(0))
+                .andExpect(jsonPath("$.state.lastMove.index").value(35));
+
+        // Sütun 6'yı dönüşümlü olarak tamamen doldur (6 disk)
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":6}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":6}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":6}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":6}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":6}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":6}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.state.lastMove.row").value(0))
+                .andExpect(jsonPath("$.state.lastMove.col").value(6));
+
+        // Dolu sütuna hamle 409 Conflict ile reddedilmeli
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":6}")
+                .andExpect(status().isConflict());
+
+        // P2 sütun 5'e oynar; P1 alt satırda yatay 4'lüyü (0,1,2,3) tamamlar
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":5}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":1}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":5}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":2}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":5}").andExpect(status().isOk());
+
+        MvcResult winRes = performAction(code, p1.token, "DROP_DISC", "{\"column\":3}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.phase").value("FINISHED"))
+                .andExpect(jsonPath("$.winnerUserId").value(p1.userId))
+                .andExpect(jsonPath("$.draw").value(false))
+                .andExpect(jsonPath("$.scores." + p1.userId).value(120))
+                .andExpect(jsonPath("$.state.lastMove.row").value(5))
+                .andExpect(jsonPath("$.state.lastMove.col").value(3))
+                .andExpect(jsonPath("$.state.lastMove.index").value(38))
+                .andReturn();
+
+        JsonNode winningCells = objectMapper.readTree(winRes.getResponse().getContentAsString())
+                .get("state").get("winningCells");
+        assertThat(winningCells).hasSize(4);
+        assertThat(winningCells.toString()).isEqualTo("[35,36,37,38]");
+
+        // Kazanılan skor ve istatistikler kullanıcı profiline yansımış olmalı
+        mockMvc.perform(get("/api/users/me").header("Authorization", "Bearer " + p1.token))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.gamesPlayed").value(1))
+                .andExpect(jsonPath("$.gamesWon").value(1))
+                .andExpect(jsonPath("$.totalScore").value(120));
+    }
+
+    @Test
+    void connectFourDetectsDiagonalWin() throws Exception {
+        PlayerAuth p1 = createGuest("C4Diag1");
+        PlayerAuth p2 = createGuest("C4Diag2");
+        String code = startMatch("CONNECT_FOUR", p1.token, p2.token);
+
+        // P1 çapraz 4'lü kurar: (5,0)=35, (4,1)=29, (3,2)=23, (2,3)=17
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":0}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":1}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":1}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":2}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":2}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":3}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":2}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":3}").andExpect(status().isOk());
+        performAction(code, p1.token, "DROP_DISC", "{\"column\":3}").andExpect(status().isOk());
+        performAction(code, p2.token, "DROP_DISC", "{\"column\":6}").andExpect(status().isOk());
+
+        MvcResult winRes = performAction(code, p1.token, "DROP_DISC", "{\"column\":3}")
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.phase").value("FINISHED"))
+                .andExpect(jsonPath("$.winnerUserId").value(p1.userId))
+                .andExpect(jsonPath("$.draw").value(false))
+                .andExpect(jsonPath("$.scores." + p1.userId).value(120))
+                .andReturn();
+
+        JsonNode winningCells = objectMapper.readTree(winRes.getResponse().getContentAsString())
+                .get("state").get("winningCells");
+        assertThat(winningCells).hasSize(4);
+        assertThat(winningCells.toString()).isEqualTo("[17,23,29,35]");
     }
 
     private record PlayerAuth(Long userId, String token) {}

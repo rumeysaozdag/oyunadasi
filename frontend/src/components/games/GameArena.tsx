@@ -1,6 +1,7 @@
 import { LogOut, RotateCcw, Trophy } from 'lucide-react';
 import type { GameSessionView, RoomDto } from '../../types/game';
 import { AvatarBadge } from '../AvatarBadge';
+import { ConnectFourGame } from './ConnectFourGame';
 import { DrawAndGuessGame } from './DrawAndGuessGame';
 import { MemoryDuelGame } from './MemoryDuelGame';
 import { QuizArenaGame } from './QuizArenaGame';
@@ -146,6 +147,14 @@ export function GameArena({
         )}
         {session.gameCode === 'MEMORY_DUEL' && (
           <MemoryDuelGame
+            session={session}
+            players={room.players}
+            currentUserId={currentUserId}
+            onAction={onAction}
+          />
+        )}
+        {session.gameCode === 'CONNECT_FOUR' && (
+          <ConnectFourGame
             session={session}
             players={room.players}
             currentUserId={currentUserId}

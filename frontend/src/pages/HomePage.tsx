@@ -74,7 +74,9 @@ export function HomePage() {
         <div className="flex items-center justify-between">
           <div>
             <h2 className="text-xl font-bold text-[#2D2A4F]">Popüler Oyunlar</h2>
-            <p className="text-sm text-[#2D2A4F]/70">İlk sürümde yer alan 4 temel ada oyunu</p>
+            <p className="text-sm text-[#2D2A4F]/70">
+              Hemen oynayabileceğin {games.length} canlı ada oyunu
+            </p>
           </div>
           <Link
             to="/oyunlar"

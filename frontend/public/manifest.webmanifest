@@ -1,0 +1,17 @@
+{
+  "name": "OyunAdası",
+  "short_name": "OyunAdası",
+  "description": "Bir ada, sınırsız oyun, birlikte eğlence! Gerçek zamanlı çok oyunculu mini oyun platformu.",
+  "start_url": "/",
+  "display": "standalone",
+  "theme_color": "#9B7BFF",
+  "background_color": "#F4EEFF",
+  "icons": [
+    {
+      "src": "/island-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

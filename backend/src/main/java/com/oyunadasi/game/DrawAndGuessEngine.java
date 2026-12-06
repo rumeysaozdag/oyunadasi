@@ -14,7 +14,10 @@ public class DrawAndGuessEngine implements GameEngine {
     private static final List<String> WORD_BANK = List.of(
             "PALMİYE", "KUM KALESİ", "DENİZ FENERİ", "YELKENLİ",
             "GÜNEŞ GÖZLÜĞÜ", "PİZZA", "ROKET", "PANDA",
-            "GİTAR", "BİSİKLET", "KELEBEK", "DONDURMA"
+            "GİTAR", "BİSİKLET", "KELEBEK", "DONDURMA",
+            "KAKTÜS", "ASTRONOT", "HELİKOPTER", "PİRAMİT",
+            "KÖPRÜ", "PENGUEN", "ŞEMSİYE", "KAMERA",
+            "MİKROFON", "VOLKAN", "BALON", "KORSAN"
     );
 
     @Override
